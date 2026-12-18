@@ -13,6 +13,10 @@ This is a Yarn v1 workspace monorepo for shared Node/TypeScript utilities.
 
 The repo is intentionally library-oriented. Prefer small, reusable exports over app-specific behavior.
 
+## Consumers
+
+`expense-tracker`, `auth-service`, `one-ui`, and `oneapp-cluster` pin a commit of this repository and may pin different ones. Removing or renaming an export or config file breaks them when they bump, so search those repositories first. A change reaches them only after `dist` is rebuilt and committed and their pin is updated.
+
 ## Commands
 
 Run commands from the repository root unless a package-specific command is needed.
@@ -66,7 +70,7 @@ Existing UI patterns:
 
 ### `@utilities/server`
 
-This package exports backend utility namespaces from `packages/server/src/index.ts`.
+This package exports the `logger`, `error`, `auth`, `async`, `constants`, and `types` namespaces from `packages/server/src/index.ts`.
 
 When changing server utilities:
 
