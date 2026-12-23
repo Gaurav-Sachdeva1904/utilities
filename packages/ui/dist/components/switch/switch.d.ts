@@ -1,11 +1,16 @@
 import { default as React } from 'react';
-type SwitchSize = 'XS' | 'S' | 'M' | 'L' | 'XL';
-type Props = {
+import { Size } from '../../interface/index';
+export type SwitchProps = {
+    id?: string;
+    name?: string;
     className?: string;
-    label?: string;
-    size?: SwitchSize;
-    onChange?: (value: boolean) => void;
+    label?: React.ReactNode;
+    ariaLabel?: string;
+    size?: Size;
     value?: boolean;
+    defaultValue?: boolean;
+    disabled?: boolean;
+    onChange?: (value: boolean) => void;
 };
-declare function Switch({ label, className, size, onChange, value }: Props): React.JSX.Element;
+declare function Switch({ id, name, label, ariaLabel, className, size, value, defaultValue, disabled, onChange, }: SwitchProps): React.JSX.Element;
 export default Switch;

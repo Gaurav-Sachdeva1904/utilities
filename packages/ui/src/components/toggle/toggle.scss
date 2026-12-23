@@ -1,0 +1,63 @@
+@use '../../styles/size/typography.scss';
+@use '../../styles/mixins.scss';
+
+.ui-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: var(--border-S) solid var(--gray-300);
+    border-radius: var(--radius-S);
+    padding: 0 10px;
+    background-color: transparent;
+    color: var(--text-primary);
+    cursor: pointer;
+
+    &:hover {
+        background-color: var(--gray-200);
+    }
+
+    &[data-state='on'] {
+        background-color: var(--gray-300);
+        border-color: var(--gray-500);
+    }
+
+    &:focus-visible {
+        @include mixins.focus-ring;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+.ui-toggle-size--XS {
+    height: 24px;
+    min-width: 24px;
+    @include typography.text(XS);
+}
+
+.ui-toggle-size--S {
+    height: 28px;
+    min-width: 28px;
+    @include typography.text(S);
+}
+
+.ui-toggle-size--M {
+    height: 32px;
+    min-width: 32px;
+    @include typography.text(M);
+}
+
+.ui-toggle-size--L {
+    height: 36px;
+    min-width: 36px;
+    @include typography.text(L);
+}
+
+.ui-toggle-size--XL {
+    height: 40px;
+    min-width: 40px;
+    @include typography.text(XL);
+}

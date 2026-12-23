@@ -1,5 +1,5 @@
 import React from 'react';
-import { Root, Portal, Overlay, Content } from '@radix-ui/react-dialog';
+import { Dialog as RadixDialog } from 'radix-ui';
 import { DialogProps, useDialogContext } from '@components/dialog/dialogContext';
 import { Dialog } from '@components/dialog';
 import { useThemedPortal } from '@hooks/container';
@@ -10,6 +10,7 @@ type DialogWrapperProps = {
 };
 
 export default function DialogRoot({ dialog: dialogData }: DialogWrapperProps) {
+    const { Root, Portal, Overlay, Content } = RadixDialog;
     const container = useThemedPortal();
     const [dialogContainer, setDialogContainer] = React.useState<HTMLElement | undefined>(
         undefined,
@@ -23,7 +24,7 @@ export default function DialogRoot({ dialog: dialogData }: DialogWrapperProps) {
                 <Portal container={container}>
                     <Overlay
                         className="overlay"
-                        onPointerDown={e => {
+                        onPointerDown={() => {
                             if (closeOnBackdropClick) {
                                 closeDialog();
                             }

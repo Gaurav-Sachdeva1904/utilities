@@ -1,65 +1,90 @@
-import React, { useEffect } from 'react';
-import { Checkbox as RadixCheckbox } from 'radix-ui';
-import Icon, { IconName } from '@components/icon';
-import { Size } from '@interface/index';
+import React from 'react';
 import classNames from 'classnames';
+import { Checkbox as RadixCheckbox } from 'radix-ui';
+import Icon from '@components/icon';
+import { Size } from '@interface/index';
 
 import '@components/checkbox/checkbox.scss';
 
-type CheckboxSize = 'XS' | 'S' | 'M' | 'L' | 'XL';
+export type CheckedState = boolean | 'indeterminate';
 
-type Props = {
-    label?: string;
-    value?: boolean;
+export type CheckboxProps = {
+    id?: string;
+    name?: string;
+    label?: React.ReactNode;
+    ariaLabel?: string;
+    className?: string;
+    value?: CheckedState;
+    defaultValue?: CheckedState;
+    disabled?: boolean;
+    required?: boolean;
+    size?: Size;
     onChange?: (value: boolean) => void;
-    size?: CheckboxSize;
 };
 
-const IconSizeMap: Record<CheckboxSize, number> = {
-    XS: 12,
-    S: 14,
-    M: 16,
-    L: 20,
-    XL: 24,
+const ICON_SIZES: Record<Size, number> = {
+    XS: 10,
+    S: 12,
+    M: 14,
+    L: 18,
+    XL: 22,
 };
 
-const Checkbox = ({ label, value, onChange, size = 'M' }: Props) => {
-    const [internalValue, setInternalValue] = React.useState(value || false);
-
-    useEffect(() => {
-        setInternalValue(value || false);
-    }, [value]);
-
-    const handleChange = (newValue: boolean) => {
-        if (!value) {
-            setInternalValue(newValue);
-        }
-        onChange?.(newValue);
-    };
+function Checkbox({
+    id,
+    name,
+    label,
+    ariaLabel,
+    className,
+    value,
+    defaultValue,
+    disabled,
+    required,
+    size = 'M',
+    onChange,
+}: CheckboxProps) {
+    const generatedId = React.useId();
+    const checkboxId = id ?? generatedId;
 
     return (
         <div
-            className={classNames('ui-checkbox', { [`ui-checkbox-size--${size}`]: size })}
-            style={{ display: 'flex', alignItems: 'center' }}>
+            className={classNames('ui-checkbox', `ui-checkbox-size--${size}`, className, {
+                'ui-checkbox-disabled': disabled,
+            })}>
             <RadixCheckbox.Root
+                id={checkboxId}
                 className="ui-checkbox-root"
-                checked={internalValue}
-                id="c1"
-                onCheckedChange={handleChange}>
+                name={name}
+                aria-label={ariaLabel}
+                checked={value}
+                defaultChecked={defaultValue}
+                disabled={disabled}
+                required={required}
+                onCheckedChange={checked => onChange?.(checked === true)}>
                 <RadixCheckbox.Indicator className="ui-checkbox-indicator">
                     <Icon
-                        size={IconSizeMap[size]}
+                        className="ui-checkbox-icon ui-checkbox-icon--checked"
+                        size={ICON_SIZES[size]}
                         strokeWidth={4}
                         name="check"
-                        color="var(--gray-0)"
+                        color="var(--on-accent-primary)"
+                    />
+                    <Icon
+                        className="ui-checkbox-icon ui-checkbox-icon--indeterminate"
+                        size={ICON_SIZES[size]}
+                        strokeWidth={4}
+                        name="minus"
+                        color="var(--on-accent-primary)"
                     />
                 </RadixCheckbox.Indicator>
             </RadixCheckbox.Root>
-            <label className="ui-checkbox-label" htmlFor="c1">
-                {label}
-            </label>
+            {label ? (
+                <label className="ui-checkbox-label" htmlFor={checkboxId}>
+                    {label}
+                </label>
+            ) : null}
         </div>
     );
-};
+}
 
 export default Checkbox;

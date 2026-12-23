@@ -36,6 +36,15 @@
         &:focus {
             box-shadow: var(--shadow-M);
         }
+
+        &:focus-visible {
+            outline: 2px solid var(--blue-500);
+            outline-offset: 1px;
+        }
+
+        &[aria-invalid='true'] {
+            border-color: var(--red-500);
+        }
     }
 
     .error {

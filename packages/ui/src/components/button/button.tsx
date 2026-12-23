@@ -1,6 +1,5 @@
-import React, { ReactNode, useMemo } from 'react';
+import React, { ReactNode } from 'react';
 import classNames from 'classnames';
-import { Button as RadixButton } from '@radix-ui/themes';
 import Icon, { IconName } from '@components/icon';
 import Loader from '@components/loader';
 import { getSmallerSize } from '@components/util/size';
@@ -9,92 +8,82 @@ import { ButtonVariant } from '@interface/button';
 
 import '@components/button/button.scss';
 
-type Props = {
+type Props = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'onClick'> & {
     children?: ReactNode;
     label?: string;
     ariaLabel?: string;
-    className?: string;
     variant?: ButtonVariant;
     outline?: boolean;
     size?: Size;
     quite?: boolean;
     icon?: IconName;
     iconOnly?: boolean;
-    disabled?: boolean;
     loading?: boolean;
     iconColor?: string;
+    ref?: React.Ref<HTMLButtonElement>;
     onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
 };
 
 export type ButtonProps = Props;
 
-const IconColorMap: Record<ButtonVariant | 'quite', string> = {
+const ICON_COLORS: Record<ButtonVariant | 'quite', string> = {
     primary: 'var(--gray-50)',
     secondary: 'var(--gray-200)',
-    negative: '#fff',
-    accent: '#fff',
+    negative: 'var(--on-accent-danger)',
+    accent: 'var(--on-accent-primary)',
     link: 'var(--blue-700)',
     quite: 'var(--gray-800)',
 };
 
-const Button = (btnProps: Props) => {
-    const {
-        size = 'S',
-        variant = 'primary',
-        className = '',
-        label,
-        ariaLabel,
-        quite,
-        outline,
-        icon,
-        iconOnly,
-        loading,
-        children,
-        ...props
-    } = btnProps;
-
-    let { iconColor: _iconColor } = btnProps;
-
-    const smallerSize = useMemo(() => getSmallerSize(size), [size]);
-
-    if (!_iconColor && icon) {
-        _iconColor = IconColorMap[quite ? 'quite' : variant];
-    }
-
-    let content = (
+function Button({
+    size = 'S',
+    variant = 'primary',
+    className,
+    label,
+    ariaLabel,
+    quite,
+    outline,
+    icon,
+    iconOnly,
+    iconColor,
+    loading,
+    disabled,
+    children,
+    ...buttonProps
+}: Props) {
+    const content = loading ? (
+        <Loader size={getSmallerSize(size)} />
+    ) : (
         <>
             {icon && (
                 <Icon
-                    className={classNames('btn-icon')}
+                    className="btn-icon"
                     name={icon}
                     strokeWidth={1.5}
                     size={size}
-                    color={_iconColor}
+                    color={iconColor || ICON_COLORS[quite ? 'quite' : variant]}
                 />
             )}
             {(!iconOnly && children) || label}
         </>
     );
 
-    if (loading) {
-        content = <Loader size={smallerSize} />;
-    }
-
     return (
-        <RadixButton
+        <button
             aria-label={ariaLabel}
-            className={classNames('btn-container', {
-                quite,
-                outline,
-                'icon-only': iconOnly,
-                [className]: className,
-                [`btn-container-size--${size}`]: size,
-                [variant]: variant,
-            })}
-            {...props}>
+            aria-busy={loading || undefined}
+            disabled={disabled || loading}
+            className={classNames(
+                'btn-container',
+                `btn-container-size--${size}`,
+                variant,
+                { quite, outline, 'icon-only': iconOnly },
+                className,
+            )}
+            {...buttonProps}>
             {content}
-        </RadixButton>
+        </button>
     );
-};
+}
 
 export default Button;

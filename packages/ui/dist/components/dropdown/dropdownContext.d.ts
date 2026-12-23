@@ -1,7 +1,5 @@
 import { default as React } from 'react';
 type DropdownContextType = {
-    registerTrigger: (trigger: React.ReactElement) => void;
-    registerContent: (content: React.ReactElement) => void;
     onSelect?: (value: string) => void;
     suppressInitialHighlight: boolean;
     releaseInitialHighlight: () => void;

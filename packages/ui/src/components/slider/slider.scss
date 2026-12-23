@@ -1,0 +1,113 @@
+@use '../../styles/size/typography.scss';
+@use '../../styles/mixins.scss';
+
+.ui-slider {
+    --ui-slider-thumb: 16px;
+    --ui-slider-track: 4px;
+
+    width: 100%;
+    color: var(--text-primary);
+
+    &-header {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-M);
+        margin-bottom: var(--space-XS);
+        @include typography.text(S);
+    }
+
+    &-root {
+        position: relative;
+        display: flex;
+        align-items: center;
+        height: var(--ui-slider-thumb);
+        touch-action: none;
+        user-select: none;
+    }
+
+    &-track {
+        position: relative;
+        flex-grow: 1;
+        height: var(--ui-slider-track);
+        border-radius: var(--radius-FULL);
+        background-color: var(--gray-300);
+    }
+
+    &-range {
+        position: absolute;
+        height: 100%;
+        border-radius: var(--radius-FULL);
+        background-color: var(--accent-primary);
+    }
+
+    &-thumb {
+        display: block;
+        width: var(--ui-slider-thumb);
+        height: var(--ui-slider-thumb);
+        border: var(--border-M) solid var(--accent-primary);
+        border-radius: var(--radius-FULL);
+        background-color: var(--gray-0);
+        cursor: grab;
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+    }
+
+    &-disabled {
+        opacity: 0.5;
+
+        .ui-slider-thumb {
+            cursor: not-allowed;
+        }
+    }
+
+    &-vertical {
+        width: auto;
+        height: 200px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        .ui-slider-root {
+            flex: 1;
+            flex-direction: column;
+            width: var(--ui-slider-thumb);
+            height: auto;
+        }
+
+        .ui-slider-track {
+            width: var(--ui-slider-track);
+        }
+
+        .ui-slider-range {
+            width: 100%;
+            height: auto;
+        }
+    }
+}
+
+.ui-slider-size--XS {
+    --ui-slider-thumb: 12px;
+    --ui-slider-track: 2px;
+}
+
+.ui-slider-size--S {
+    --ui-slider-thumb: 14px;
+    --ui-slider-track: 3px;
+}
+
+.ui-slider-size--M {
+    --ui-slider-thumb: 16px;
+    --ui-slider-track: 4px;
+}
+
+.ui-slider-size--L {
+    --ui-slider-thumb: 20px;
+    --ui-slider-track: 6px;
+}
+
+.ui-slider-size--XL {
+    --ui-slider-thumb: 24px;
+    --ui-slider-track: 8px;
+}

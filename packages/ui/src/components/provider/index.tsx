@@ -1,5 +1,5 @@
 import React, { ReactNode, useRef } from 'react';
-import { Provider as ToastProvider } from '@radix-ui/react-toast';
+import ToastProvider from '@components/toast';
 import StyleProvider from '@components/provider/styleProvider';
 import { DialogContainer } from '@components/dialog';
 import { Theme } from '@interface/index';
@@ -16,9 +16,9 @@ function Provider({ theme, children, classname, root }: Props) {
     return (
         <>
             <StyleProvider classname={classname} ref={uiRef} theme={theme} root={root}>
-                <DialogContainer>
-                    <ToastProvider>{children}</ToastProvider>
-                </DialogContainer>
+                <ToastProvider>
+                    <DialogContainer>{children}</DialogContainer>
+                </ToastProvider>
             </StyleProvider>
         </>
     );

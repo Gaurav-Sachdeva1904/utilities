@@ -21,6 +21,7 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        gap: 6px;
         color: var(--gray-500);
         cursor: pointer;
         transition:
@@ -94,5 +95,43 @@
             min-height: 72px;
             padding: 0 16px;
         }
+    }
+}
+
+.ui-tabs-content {
+    padding: var(--space-M) 0;
+    color: var(--text-primary);
+
+    &:focus-visible {
+        outline: 2px solid var(--blue-500);
+        outline-offset: 2px;
+    }
+}
+
+.ui-tabs[data-orientation='vertical'] {
+    display: flex;
+    gap: var(--space-L);
+
+    .ui-tabs-list {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ui-tabs-trigger {
+        flex: 0 0 auto;
+        justify-content: flex-start;
+
+        &[data-state='active']::after {
+            top: 0;
+            bottom: 0;
+            left: auto;
+            width: 2px;
+            height: auto;
+        }
+    }
+
+    .ui-tabs-content {
+        flex: 1;
+        padding: 0;
     }
 }

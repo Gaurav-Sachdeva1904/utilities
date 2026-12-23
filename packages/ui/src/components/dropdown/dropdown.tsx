@@ -1,39 +1,34 @@
-import React, { ReactElement } from 'react';
-import { Root, Portal } from '@radix-ui/react-dropdown-menu';
+import React from 'react';
+import { DropdownMenu as RadixDropdown } from 'radix-ui';
 import { DropdownContext } from '@components/dropdown/dropdownContext';
-import { useThemedPortal } from '@hooks/container';
 import { useInitialHighlightSuppression } from '@hooks/initialHighlight';
 
 export type DropdownProps = {
+    open?: boolean;
+    onOpenChange?: (open: boolean) => void;
     onSelect?: (value: string) => void;
     children: React.ReactNode;
 };
 
-export function Dropdown({ onSelect, children }: DropdownProps) {
-    const container = useThemedPortal();
-    const [trigger, setTrigger] = React.useState<ReactElement | null>(null);
-    const [content, setContent] = React.useState<ReactElement | null>(null);
+export function Dropdown({ open, onOpenChange, onSelect, children }: DropdownProps) {
     const { suppressInitialHighlight, handleOpenChange, releaseInitialHighlight } =
         useInitialHighlightSuppression();
 
     const value = React.useMemo(
-        () => ({
-            registerTrigger: setTrigger,
-            registerContent: setContent,
-            onSelect,
-            suppressInitialHighlight,
-            releaseInitialHighlight,
-        }),
+        () => ({ onSelect, suppressInitialHighlight, releaseInitialHighlight }),
         [onSelect, releaseInitialHighlight, suppressInitialHighlight],
     );
 
     return (
         <DropdownContext.Provider value={value}>
-            <Root onOpenChange={handleOpenChange}>
-                {trigger}
-                {content && <Portal container={container}>{content}</Portal>}
+            <RadixDropdown.Root
+                open={open}
+                onOpenChange={nextOpen => {
+                    handleOpenChange(nextOpen);
+                    onOpenChange?.(nextOpen);
+                }}>
                 {children}
-            </Root>
+            </RadixDropdown.Root>
         </DropdownContext.Provider>
     );
 }

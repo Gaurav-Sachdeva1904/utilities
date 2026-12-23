@@ -1,0 +1,77 @@
+@use '../../styles/size/typography.scss';
+@use '../../styles/mixins.scss';
+
+.ui-progress {
+    --ui-progress-color: var(--accent-primary);
+
+    width: 100%;
+    color: var(--text-primary);
+
+    &-header {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-M);
+        margin-bottom: var(--space-XS);
+        @include typography.text(S);
+    }
+
+    &-root {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--radius-FULL);
+        background-color: var(--gray-300);
+    }
+
+    &-indicator {
+        height: 100%;
+        background-color: var(--ui-progress-color);
+        transition: width 240ms ease;
+
+        &[data-state='indeterminate'] {
+            width: 40%;
+            animation: ui-progress-slide 1.2s ease-in-out infinite;
+        }
+    }
+
+    &--success {
+        --ui-progress-color: var(--accent-success);
+    }
+
+    &--warning {
+        --ui-progress-color: var(--accent-warning);
+    }
+
+    &--error {
+        --ui-progress-color: var(--accent-danger);
+    }
+}
+
+@keyframes ui-progress-slide {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(250%);
+    }
+}
+
+.ui-progress-size--XS .ui-progress-root {
+    height: 2px;
+}
+
+.ui-progress-size--S .ui-progress-root {
+    height: 4px;
+}
+
+.ui-progress-size--M .ui-progress-root {
+    height: 8px;
+}
+
+.ui-progress-size--L .ui-progress-root {
+    height: 12px;
+}
+
+.ui-progress-size--XL .ui-progress-root {
+    height: 16px;
+}

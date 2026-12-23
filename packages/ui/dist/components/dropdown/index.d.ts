@@ -6,3 +6,6 @@ import { DropdownSeparator } from './dropdownSeparator';
 export { DropdownWrapper as Dropdown, DropdownTrigger as Trigger, DropdownContent as Content, DropdownItem as Item, DropdownSeparator as Separator, };
 export type { DropdownProps } from './dropdown';
 export type { DropdownItemProps } from './dropdownItem';
+export type { DropdownContentProps } from './dropdownContent';
+export type { DropdownTriggerProps } from './dropdownTrigger';
+export type { DropdownSeparatorProps } from './dropdownSeparator';

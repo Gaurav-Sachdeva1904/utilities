@@ -1,28 +1,28 @@
 import React, { useMemo } from 'react';
 import classNames from 'classnames';
-import {
-    Root,
-    Portal,
-    Trigger,
-    Value,
-    Icon as RadixIcon,
-    Content,
-    Group,
-    Item as RadixItem,
-    Label as SelectGroupLabel,
-    Separator,
-    ItemText,
-    ItemIndicator,
-    Viewport,
-} from '@radix-ui/react-select';
-import { Label as RadixLabel, ScrollArea } from 'radix-ui';
-import { ChevronDownIcon } from '@radix-ui/react-icons';
+import { Select as RadixSelect, ScrollArea } from 'radix-ui';
 import Button from '@components/button';
 import Icon, { IconName } from '@components/icon';
 
 import '@components/select/select.scss';
 import { useThemedPortal } from '@hooks/container';
 import { useInitialHighlightSuppression } from '@hooks/initialHighlight';
+
+const {
+    Root,
+    Portal,
+    Trigger,
+    Value,
+    Icon: RadixIcon,
+    Content,
+    Group,
+    Item: RadixItem,
+    Label: SelectGroupLabel,
+    Separator,
+    ItemText,
+    ItemIndicator,
+    Viewport,
+} = RadixSelect;
 
 export type SelectItem = {
     key: string;
@@ -171,9 +171,9 @@ function Select(props: SelectProps) {
     return (
         <div className={classNames('ui-select', { [className]: className })}>
             {label && (
-                <RadixLabel.Root htmlFor={selectId} asChild>
-                    <div className="select-field-label">{label}</div>
-                </RadixLabel.Root>
+                <label className="select-field-label" htmlFor={selectId}>
+                    {label}
+                </label>
             )}
             <Root
                 value={selectedValue}
@@ -187,7 +187,7 @@ function Select(props: SelectProps) {
                     <Trigger id={selectId} className="select-trigger">
                         <Value placeholder={placeholder} />
                         <RadixIcon className="select-icon">
-                            <ChevronDownIcon />
+                            <Icon name="chevronDown" size={15} color="currentColor" />
                         </RadixIcon>
                     </Trigger>
                     {clearable && selectedValue ? (

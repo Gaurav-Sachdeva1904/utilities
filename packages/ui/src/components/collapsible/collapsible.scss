@@ -1,0 +1,36 @@
+@use '../../styles/size/typography.scss';
+@use '../../styles/mixins.scss';
+
+.ui-collapsible {
+    color: var(--text-primary);
+
+    &-trigger {
+        all: unset;
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-XS);
+        cursor: pointer;
+        @include typography.text(S);
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+
+        &[data-disabled] {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        &[data-state='open'] .ui-collapsible-chevron {
+            transform: rotate(90deg);
+        }
+    }
+
+    &-chevron {
+        transition: transform 160ms ease;
+    }
+
+    &-content {
+        padding-top: var(--space-S);
+    }
+}

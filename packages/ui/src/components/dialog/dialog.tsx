@@ -1,6 +1,6 @@
 import React from 'react';
-import { Title, Description, Close } from '@radix-ui/react-dialog';
-import { Cross2Icon } from '@radix-ui/react-icons';
+import { Dialog as RadixDialog } from 'radix-ui';
+import Icon from '@components/icon';
 import Button from '@components/button';
 import { useDialogContext } from '@components/dialog/dialogContext';
 import { ButtonProps } from '@components/button/button';
@@ -25,6 +25,29 @@ function Dialog({
     stopDimissOnCta,
 }: Props<string | unknown>) {
     const { closeDialog } = useDialogContext();
+    const { Title, Description, Close } = RadixDialog;
+    const [primaryCta, secondaryCta] = ctaList ?? [];
+
+    const handleAction = (actionId: unknown) => {
+        onAction?.(actionId);
+        if (!stopDimissOnCta) {
+            closeDialog();
+        }
+    };
+
+    const renderCta = (
+        { actionId, onClick, ...buttonProps }: ButtonProps & { actionId: unknown },
+        overrides?: ButtonProps,
+    ) => (
+        <Button
+            {...buttonProps}
+            {...overrides}
+            onClick={event => {
+                onClick?.(event);
+                handleAction(actionId);
+            }}
+        />
+    );
     return (
         <>
             <Title asChild>
@@ -35,43 +58,18 @@ function Dialog({
             </Description>
             {content}
             <div className="dialog-footer">
-                {ctaList?.length > 0 && (
-                    <Button
-                        onClick={() => {
-                            if (onAction) {
-                                onAction(ctaList[0].actionId);
-                            }
-                            if (!stopDimissOnCta) {
-                                closeDialog();
-                            }
-                        }}
-                        {...ctaList[0]}
-                    />
-                )}
-                {ctaList?.length > 1 && (
-                    <Button
-                        variant="primary"
-                        label={ctaList[1].label}
-                        outline
-                        onClick={() => {
-                            if (onAction) {
-                                onAction(ctaList[1].actionId);
-                            }
-                            if (!stopDimissOnCta) {
-                                closeDialog();
-                            }
-                        }}
-                    />
-                )}
+                {primaryCta && renderCta(primaryCta)}
+                {secondaryCta && renderCta(secondaryCta, { variant: 'primary', outline: true })}
             </div>
             {showDismiss && (
                 <Close asChild>
                     <Button
                         variant="primary"
                         className="close-btn"
+                        ariaLabel="Close"
                         onClick={() => closeDialog()}
                         quite>
-                        <Cross2Icon color="var(--text-primary)" />
+                        <Icon name="x" size={15} />
                     </Button>
                 </Close>
             )}

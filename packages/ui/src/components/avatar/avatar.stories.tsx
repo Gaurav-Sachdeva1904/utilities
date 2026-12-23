@@ -62,3 +62,19 @@ export default meta;
 type Story = StoryObj<typeof Avatar>;
 
 export const Default: Story = {};
+
+const SIZES = ['XS', 'S', 'M', 'L', 'XL'] as const;
+
+export const Sizes: Story = {
+    render: args => (
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            {SIZES.map(size => (
+                <Avatar key={size} {...args} size={size} />
+            ))}
+        </div>
+    ),
+};
+
+export const Fallback: Story = {
+    args: { src: undefined },
+};

@@ -58,6 +58,9 @@ When adding or changing components:
 - Prefer existing tokens and mixins from `src/styles`, `src/constants`, and shared CSS variables.
 - Use path aliases already configured in `packages/ui/tsconfig.json`, such as `@components/*`, `@hooks/*`, `@styles/*`, and `@utils/*`.
 - Preserve accessibility props and keyboard behavior, especially for Radix-backed components.
+- Radix is an implementation detail. Import it only from the `radix-ui` package, only inside
+  component folders, and never expose Radix types or prop names in a component's public props, so
+  a primitive can be replaced without changing consumers.
 
 Existing UI patterns:
 

@@ -1,4 +1,4 @@
-import { Root, Fallback, Image } from '@radix-ui/react-avatar';
+import { Avatar as RadixAvatar } from 'radix-ui';
 import { Size } from '@interface/index';
 
 import '@components/avatar/avatar.scss';
@@ -17,12 +17,12 @@ type Props = {
 
 const Avatar = ({ src, alt, fallback: { color, bgColor, text } = {}, size = 'M' }: Props) => (
     <>
-        <Root
+        <RadixAvatar.Root
             className={classNames('avatar', { [`avatar-size--${size}`]: size })}
             style={{ color, backgroundColor: bgColor }}>
-            <Image className="avatar-image" src={src} alt={alt} />
-            <Fallback className="avatar-fallback">{text}</Fallback>
-        </Root>
+            <RadixAvatar.Image className="avatar-image" src={src} alt={alt} />
+            <RadixAvatar.Fallback className="avatar-fallback">{text}</RadixAvatar.Fallback>
+        </RadixAvatar.Root>
     </>
 );
 

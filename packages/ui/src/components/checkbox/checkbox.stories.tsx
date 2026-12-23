@@ -77,3 +77,13 @@ export const Sizes: Story = {
         </div>
     ),
 };
+
+export const States: Story = {
+    render: () => (
+        <div style={{ display: 'flex', gap: 12, flexDirection: 'column' }}>
+            <Checkbox label="Indeterminate" defaultValue="indeterminate" />
+            <Checkbox label="Checked" defaultValue />
+            <Checkbox label="Disabled" disabled />
+        </div>
+    ),
+};

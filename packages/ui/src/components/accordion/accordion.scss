@@ -1,0 +1,121 @@
+@use '../../styles/size/typography.scss';
+@use '../../styles/mixins.scss';
+
+.ui-accordion {
+    width: 100%;
+    color: var(--text-primary);
+
+    &-item {
+        border-bottom: var(--border-S) solid var(--gray-300);
+    }
+
+    &-header {
+        display: flex;
+    }
+
+    &-trigger {
+        all: unset;
+        box-sizing: border-box;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-M);
+        padding: var(--space-M) var(--space-XS);
+        cursor: pointer;
+
+        &:focus-visible {
+            @include mixins.focus-ring(-2px);
+        }
+
+        &[data-disabled] {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        &[data-state='open'] .ui-accordion-chevron {
+            transform: rotate(180deg);
+        }
+    }
+
+    &-chevron {
+        flex-shrink: 0;
+        transition: transform 160ms ease;
+    }
+
+    &-content {
+        overflow: hidden;
+
+        &[data-state='open'] {
+            animation: ui-accordion-open 160ms ease;
+        }
+
+        &[data-state='closed'] {
+            animation: ui-accordion-close 160ms ease;
+        }
+    }
+
+    &-body {
+        padding: 0 var(--space-XS) var(--space-M);
+    }
+}
+
+@keyframes ui-accordion-open {
+    from {
+        height: 0;
+    }
+
+    to {
+        height: var(--radix-accordion-content-height);
+    }
+}
+
+@keyframes ui-accordion-close {
+    from {
+        height: var(--radix-accordion-content-height);
+    }
+
+    to {
+        height: 0;
+    }
+}
+
+.ui-accordion-size--XS .ui-accordion-trigger {
+    @include typography.text(XS);
+}
+
+.ui-accordion-size--S .ui-accordion-trigger {
+    @include typography.text(S);
+}
+
+.ui-accordion-size--M .ui-accordion-trigger {
+    @include typography.text(M);
+}
+
+.ui-accordion-size--L .ui-accordion-trigger {
+    @include typography.text(L);
+}
+
+.ui-accordion-size--XL .ui-accordion-trigger {
+    @include typography.text(XL);
+}
+
+.ui-accordion-size--XS .ui-accordion-body {
+    @include typography.text(XS);
+}
+
+.ui-accordion-size--S .ui-accordion-body {
+    @include typography.text(S);
+}
+
+.ui-accordion-size--M .ui-accordion-body {
+    @include typography.text(M);
+}
+
+.ui-accordion-size--L .ui-accordion-body {
+    @include typography.text(L);
+}
+
+.ui-accordion-size--XL .ui-accordion-body {
+    @include typography.text(XL);
+}

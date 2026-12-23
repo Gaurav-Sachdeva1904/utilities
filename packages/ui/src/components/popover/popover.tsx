@@ -1,44 +1,26 @@
-import React, { ReactElement } from 'react';
-import { Root, Portal } from '@radix-ui/react-popover';
-import { PopoverContext } from '@components/popover/popoverContext';
-import { useThemedPortal } from '@hooks/container';
+import React from 'react';
+import { Popover as RadixPopover } from 'radix-ui';
 
 export type PopoverProps = {
     open?: boolean;
+    defaultOpen?: boolean;
     onOpenChange?: (value: boolean) => void;
     onClose?: (value: string) => void;
     children: React.ReactNode;
 };
 
-export function Popover({ children, onClose, open, onOpenChange }: PopoverProps) {
-    const container = useThemedPortal();
-    const [trigger, setTrigger] = React.useState<ReactElement | null>(null);
-    const [content, setContent] = React.useState<ReactElement | null>(null);
-
-    const value = React.useMemo(
-        () => ({
-            registerTrigger: setTrigger,
-            registerContent: setContent,
-        }),
-        [],
-    );
-
+export function Popover({ children, onClose, open, defaultOpen, onOpenChange }: PopoverProps) {
     return (
-        <PopoverContext.Provider value={value}>
-            <Root
-                open={open}
-                onOpenChange={(open: boolean) => {
-                    if (onOpenChange) {
-                        onOpenChange(open);
-                    }
-                    if (!open && onClose) {
-                        onClose('');
-                    }
-                }}>
-                {trigger}
-                {content && <Portal container={container}>{content}</Portal>}
-                {children}
-            </Root>
-        </PopoverContext.Provider>
+        <RadixPopover.Root
+            open={open}
+            defaultOpen={defaultOpen}
+            onOpenChange={nextOpen => {
+                onOpenChange?.(nextOpen);
+                if (!nextOpen) {
+                    onClose?.('');
+                }
+            }}>
+            {children}
+        </RadixPopover.Root>
     );
 }

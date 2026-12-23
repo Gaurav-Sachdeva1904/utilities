@@ -1,8 +1,11 @@
 import { default as React } from 'react';
-import { Size } from '../../interface/index';
+import { IconName } from '../icon';
+import { Orientation, Size } from '../../interface/index';
 export type TabItem = {
     key: string;
     value: string;
+    icon?: IconName;
+    content?: React.ReactNode;
     disabled?: boolean;
 };
 export type TabsProps = {
@@ -10,6 +13,8 @@ export type TabsProps = {
     value?: string;
     defaultValue?: string;
     size?: Size;
+    orientation?: Orientation;
+    ariaLabel?: string;
     className?: string;
     onSelect?: (value: string) => void;
 };

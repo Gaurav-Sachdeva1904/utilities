@@ -81,7 +81,18 @@ export default function Table<T>({
                                 disabled: item.disabled,
                                 selected: selectedRow.has(rowIndex),
                             })}
-                            onClick={() => onRowClick(rowIndex, item.disabled)}>
+                            tabIndex={allowSelection && !item.disabled ? 0 : undefined}
+                            aria-selected={allowSelection ? selectedRow.has(rowIndex) : undefined}
+                            aria-disabled={item.disabled || undefined}
+                            onClick={() => onRowClick(rowIndex, item.disabled)}
+                            onKeyDown={event => {
+                                const isRow = event.target === event.currentTarget;
+                                if (!allowSelection || !isRow) return;
+                                if (event.key === 'Enter' || event.key === ' ') {
+                                    event.preventDefault();
+                                    onRowClick(rowIndex, item.disabled);
+                                }
+                            }}>
                             {columns.map((col, colIndex) => (
                                 <td key={colIndex}>
                                     <div>

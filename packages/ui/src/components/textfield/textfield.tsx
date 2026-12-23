@@ -1,84 +1,98 @@
-import React, { useState } from 'react';
-import { Label as RadixLabel } from 'radix-ui';
-import classnames from 'classnames';
+import React from 'react';
+import classNames from 'classnames';
 
 import '@components/textfield/textfield.scss';
 
 type TextFieldType = 'text' | 'email' | 'password' | 'number';
 
 export type TextFieldProps = {
-    label?: string;
+    id?: string;
+    name?: string;
+    label?: React.ReactNode;
+    ariaLabel?: string;
+    placeholder?: string;
+    autoComplete?: string;
     type?: TextFieldType;
     defaultValue?: string;
     value?: string;
     isRequired?: boolean;
+    errorMessage?: string;
     className?: string;
     disabled?: boolean;
+    ref?: React.Ref<HTMLInputElement>;
     onChange?: (value: string) => void;
     onBlur?: (value: string) => void;
 };
 
-let TEXT_RAND_SUFFIX = 0;
-
 function TextField({
+    id,
+    name,
     label,
+    ariaLabel,
+    placeholder,
+    autoComplete,
     type = 'text',
-    className = '',
+    className,
     value,
     defaultValue,
     isRequired,
+    errorMessage,
     disabled,
+    ref,
     onChange,
     onBlur,
 }: TextFieldProps) {
-    const htmlFor = `textfield-${TEXT_RAND_SUFFIX++}`;
-    const inputRef = React.useRef<HTMLInputElement>(null);
-    const [isValid, setIsValid] = useState(true);
-
-    const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
-        const val = e.target.value;
-        if (isRequired && (!val || val === '')) {
-            setIsValid(false);
-            // inputRef?.current?.focus();
-        }
-        if (onBlur) {
-            onBlur(val);
-        }
-    };
+    const generatedId = React.useId();
+    const inputId = id ?? generatedId;
+    const errorId = `${inputId}-error`;
+    const [isMissing, setIsMissing] = React.useState(false);
+    const error = errorMessage || (isMissing ? 'Required field is empty' : undefined);
 
     return (
-        <div className={classnames('textfield-container', { [className]: className, disabled })}>
+        <div className={classNames('textfield-container', className, { disabled })}>
             {label && (
-                <RadixLabel.Root htmlFor={htmlFor} asChild>
-                    <div className="textfield-label">
-                        {label}
-                        {isRequired && <span className="required-astrik">*</span>}
-                    </div>
-                </RadixLabel.Root>
+                <label className="textfield-label" htmlFor={inputId}>
+                    {label}
+                    {isRequired && (
+                        <span className="required-astrik" aria-hidden>
+                            *
+                        </span>
+                    )}
+                </label>
             )}
             <input
-                ref={inputRef}
+                ref={ref}
+                id={inputId}
                 className="input"
+                name={name}
                 type={type}
-                id={htmlFor}
+                placeholder={placeholder}
+                autoComplete={autoComplete}
+                disabled={disabled}
+                aria-label={ariaLabel}
+                aria-required={isRequired || undefined}
+                aria-invalid={error ? true : undefined}
+                aria-describedby={error ? errorId : undefined}
                 defaultValue={defaultValue}
                 value={value}
-                onBlur={handleBlur}
-                onChange={e => {
-                    const val = e.target.value;
-                    e.preventDefault();
-                    e.stopPropagation();
-
-                    if (val != '') {
-                        setIsValid(true);
+                onBlur={event => {
+                    const nextValue = event.target.value;
+                    setIsMissing(Boolean(isRequired) && !nextValue);
+                    onBlur?.(nextValue);
+                }}
+                onChange={event => {
+                    const nextValue = event.target.value;
+                    if (nextValue) {
+                        setIsMissing(false);
                     }
-
-                    if (onChange) {
-                        onChange(e.target.value as TextFieldType);
-                    }
+                    onChange?.(nextValue);
                 }}
             />
-            {!isValid && <span className="error">Required field is empty</span>}
+            {error && (
+                <span className="error" id={errorId} role="alert">
+                    {error}
+                </span>
+            )}
         </div>
     );
 }

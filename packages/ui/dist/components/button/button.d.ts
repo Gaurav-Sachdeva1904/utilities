@@ -2,22 +2,21 @@ import { default as React, ReactNode } from 'react';
 import { IconName } from '../icon';
 import { Size } from '../../interface/index';
 import { ButtonVariant } from '../../interface/button';
-type Props = {
+type Props = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'onClick'> & {
     children?: ReactNode;
     label?: string;
     ariaLabel?: string;
-    className?: string;
     variant?: ButtonVariant;
     outline?: boolean;
     size?: Size;
     quite?: boolean;
     icon?: IconName;
     iconOnly?: boolean;
-    disabled?: boolean;
     loading?: boolean;
     iconColor?: string;
+    ref?: React.Ref<HTMLButtonElement>;
     onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
 };
 export type ButtonProps = Props;
-declare const Button: (btnProps: Props) => React.JSX.Element;
+declare function Button({ size, variant, className, label, ariaLabel, quite, outline, icon, iconOnly, iconColor, loading, disabled, children, ...buttonProps }: Props): React.JSX.Element;
 export default Button;

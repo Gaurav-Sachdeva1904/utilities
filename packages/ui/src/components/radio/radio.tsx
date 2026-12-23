@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { RadioGroup as RadixRadioGroup } from 'radix-ui';
 import classNames from 'classnames';
 import { Size } from '@interface/index';
@@ -31,6 +31,8 @@ export type RadioGroupProps = {
     value?: string;
     defaultValue?: string;
     items: RadioOption[];
+    ariaLabel?: string;
+    disabled?: boolean;
     onChange?: (value: string) => void;
 };
 
@@ -98,39 +100,32 @@ function Radio({
     );
 }
 
-function RadioGroup(props: RadioGroupProps) {
-    const { className = '', name, size = 'M', value, defaultValue, items, onChange } = props;
-    const [internalValue, setInternalValue] = React.useState(defaultValue);
-    const isControlled = Object.prototype.hasOwnProperty.call(props, 'value');
-
-    useEffect(() => {
-        if (isControlled) {
-            setInternalValue(value);
-        }
-    }, [isControlled, value]);
-
-    const selectedValue = isControlled ? value : internalValue;
-
-    const handleValueChange = (newValue: string) => {
-        if (!isControlled) {
-            setInternalValue(newValue);
-        }
-        onChange?.(newValue);
-    };
-
+function RadioGroup({
+    className,
+    name,
+    size = 'M',
+    value,
+    defaultValue,
+    items,
+    ariaLabel,
+    disabled,
+    onChange,
+}: RadioGroupProps) {
     return (
         <RadixRadioGroup.Root
             className={classNames('ui-radio-group', className)}
             name={name}
-            value={selectedValue}
+            aria-label={ariaLabel}
+            value={value}
             defaultValue={defaultValue}
-            onValueChange={handleValueChange}>
+            disabled={disabled}
+            onValueChange={onChange}>
             {items.map(item => (
                 <RadioItem
                     key={item.value}
                     label={item.label}
                     value={item.value}
-                    disabled={item.disabled}
+                    disabled={disabled || item.disabled}
                     accentColor={item.accentColor}
                     size={size}
                 />

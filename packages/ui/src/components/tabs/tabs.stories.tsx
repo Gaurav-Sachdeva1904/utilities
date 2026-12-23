@@ -131,3 +131,14 @@ export const DisabledTab: Story = {
         defaultValue: 'overview',
     },
 };
+
+export const WithContent: Story = {
+    args: {
+        orientation: 'vertical',
+        defaultValue: 'profile',
+        tabs: [
+            { key: 'Profile', value: 'profile', icon: 'user', content: 'Profile settings' },
+            { key: 'Preferences', value: 'preferences', icon: 'settings', content: 'Preferences' },
+        ],
+    },
+};

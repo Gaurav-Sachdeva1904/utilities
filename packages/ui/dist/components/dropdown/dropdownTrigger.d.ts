@@ -1,6 +1,5 @@
-import * as React from 'react';
-type TriggerProps = {
+import { default as React } from 'react';
+export type DropdownTriggerProps = {
     children: React.ReactElement;
 };
-export declare const DropdownTrigger: React.ForwardRefExoticComponent<TriggerProps & React.RefAttributes<HTMLElement>>;
-export {};
+export declare function DropdownTrigger({ children }: DropdownTriggerProps): React.JSX.Element;

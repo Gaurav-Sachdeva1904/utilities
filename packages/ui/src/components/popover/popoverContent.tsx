@@ -1,34 +1,53 @@
-import * as React from 'react';
-import { Content as RadixContent } from '@radix-ui/react-popover';
-import type { PopoverContentProps as RadixPopoverContentProps } from '@radix-ui/react-popover';
-import { usePopoverContext } from '@components/popover/popoverContext';
+import React from 'react';
 import classNames from 'classnames';
+import { Popover as RadixPopover } from 'radix-ui';
+import { useThemedPortal } from '@hooks/container';
+import { Align, Side } from '@interface/index';
 
-export type PopoverContentProps = RadixPopoverContentProps & {
-    children: React.ReactNode | React.ReactElement[];
+export type PopoverContentProps = {
+    children: React.ReactNode;
+    className?: string;
+    side?: Side;
+    align?: Align;
+    sideOffset?: number;
+    alignOffset?: number;
+    collisionPadding?: number | Partial<Record<Side, number>>;
+    ariaLabel?: string;
+    onOpenAutoFocus?: (event: Event) => void;
+    onCloseAutoFocus?: (event: Event) => void;
 };
 
-export function PopoverContent({ children, ...props }: PopoverContentProps) {
-    const { registerContent } = usePopoverContext();
-    const child = children as React.ReactElement<React.HTMLAttributes<HTMLElement>>;
-    const childClass = child?.props?.className || '';
+export function PopoverContent({
+    children,
+    className,
+    side = 'bottom',
+    align = 'start',
+    sideOffset = 4,
+    alignOffset = 4,
+    collisionPadding = 12,
+    ariaLabel,
+    onOpenAutoFocus,
+    onCloseAutoFocus,
+}: PopoverContentProps) {
+    const container = useThemedPortal();
+    const childClass = React.isValidElement<{ className?: string }>(children)
+        ? children.props.className
+        : undefined;
 
-    React.useEffect(() => {
-        registerContent(
-            <RadixContent
-                className={classNames('popover-content', {
-                    [childClass]: child.props.className,
-                })}
-                align="start"
-                side="bottom"
-                alignOffset={4}
-                sideOffset={4}
-                collisionPadding={{ top: 12, bottom: 12, left: 12, right: 12 }}
-                {...props}>
+    return (
+        <RadixPopover.Portal container={container}>
+            <RadixPopover.Content
+                className={className ?? classNames('popover-content', childClass)}
+                side={side}
+                align={align}
+                sideOffset={sideOffset}
+                alignOffset={alignOffset}
+                collisionPadding={collisionPadding}
+                aria-label={ariaLabel}
+                onOpenAutoFocus={onOpenAutoFocus}
+                onCloseAutoFocus={onCloseAutoFocus}>
                 {children}
-            </RadixContent>,
-        );
-    }, [children, registerContent]);
-
-    return null;
+            </RadixPopover.Content>
+        </RadixPopover.Portal>
+    );
 }

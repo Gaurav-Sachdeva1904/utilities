@@ -1,33 +1,27 @@
-import React, { useCallback } from 'react';
-import { Item as RadixItem } from '@radix-ui/react-dropdown-menu';
+import React from 'react';
+import classNames from 'classnames';
+import { DropdownMenu as RadixDropdown } from 'radix-ui';
 import { useDropdownContext } from '@components/dropdown/dropdownContext';
 
-export type DropdownItemProps = {
+export type DropdownItemProps = Omit<React.HTMLAttributes<HTMLDivElement>, 'onSelect'> & {
     value: string;
-} & React.ComponentPropsWithoutRef<typeof RadixItem>;
+    disabled?: boolean;
+    textValue?: string;
+    ref?: React.Ref<HTMLDivElement>;
+    onSelect?: (event: Event) => void;
+};
 
-export const DropdownItem = React.forwardRef<HTMLDivElement, DropdownItemProps>(
-    ({ value, onSelect, ...props }, ref) => {
-        const { onSelect: parentOnSelect } = useDropdownContext();
-        if (!parentOnSelect) {
-            throw new Error('DropdownItem must be used within a Dropdown with onSelect prop');
-        }
-        const handleSelect = useCallback(
-            (event: Event) => {
+export function DropdownItem({ value, className, onSelect, ...props }: DropdownItemProps) {
+    const { onSelect: parentOnSelect } = useDropdownContext();
+
+    return (
+        <RadixDropdown.Item
+            {...props}
+            className={classNames('dropdown-item', className)}
+            onSelect={event => {
                 onSelect?.(event);
                 parentOnSelect?.(value);
-            },
-            [onSelect, parentOnSelect, value],
-        );
-        return (
-            <RadixItem
-                ref={ref}
-                className={['dropdown-item', props.className].filter(Boolean).join(' ')}
-                onSelect={handleSelect}
-                {...props}
-            />
-        );
-    },
-);
-
-DropdownItem.displayName = 'DropdownItem';
+            }}
+        />
+    );
+}

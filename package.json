@@ -12,6 +12,7 @@
     ],
     "scripts": {
         "build": "turbo build",
+        "test": "vite build --config test/vite.config.mjs && node --test \".cache/unit-tests/*.test.mjs\"",
         "lint": "turbo lint",
         "lint:fix": "turbo lint:fix",
         "storybook:build": "turbo storybook:build",

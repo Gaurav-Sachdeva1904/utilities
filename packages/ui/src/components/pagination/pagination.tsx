@@ -18,10 +18,11 @@ function Pagination({ className, currentPage, totalPages, onPageChange }: Pagina
     };
 
     return (
-        <div className={`pagination ${className || ''}`}>
+        <nav className={`pagination ${className || ''}`} aria-label="Pagination">
             {currentPage === 1 ? null : (
                 <Button
                     icon="chevronLeft"
+                    ariaLabel="Previous page"
                     quite
                     onClick={() => handlePageChange(currentPage - 1)}></Button>
             )}
@@ -31,10 +32,11 @@ function Pagination({ className, currentPage, totalPages, onPageChange }: Pagina
             {currentPage === totalPages ? null : (
                 <Button
                     icon="chevronRight"
+                    ariaLabel="Next page"
                     quite
                     onClick={() => handlePageChange(currentPage + 1)}></Button>
             )}
-        </div>
+        </nav>
     );
 }
 

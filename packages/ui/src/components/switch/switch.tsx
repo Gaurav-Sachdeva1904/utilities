@@ -1,50 +1,59 @@
-import React, { useEffect } from 'react';
-import { Switch as RadixSwitch } from 'radix-ui';
+import React from 'react';
 import classNames from 'classnames';
+import { Switch as RadixSwitch } from 'radix-ui';
+import { Size } from '@interface/index';
 
 import '@components/switch/switch.scss';
 
-type SwitchSize = 'XS' | 'S' | 'M' | 'L' | 'XL';
-
-type Props = {
+export type SwitchProps = {
+    id?: string;
+    name?: string;
     className?: string;
-    label?: string;
-    size?: SwitchSize;
-    onChange?: (value: boolean) => void;
+    label?: React.ReactNode;
+    ariaLabel?: string;
+    size?: Size;
     value?: boolean;
+    defaultValue?: boolean;
+    disabled?: boolean;
+    onChange?: (value: boolean) => void;
 };
 
-function Switch({ label, className = '', size = 'M', onChange, value }: Props) {
-    const [internalValue, setInternalValue] = React.useState(value ?? false);
-
-    useEffect(() => {
-        setInternalValue(value ?? false);
-    }, [value]);
-
-    const handleChange = (newValue: boolean) => {
-        if (value === undefined) {
-            setInternalValue(newValue);
-        }
-        onChange?.(newValue);
-    };
+function Switch({
+    id,
+    name,
+    label,
+    ariaLabel,
+    className,
+    size = 'M',
+    value,
+    defaultValue,
+    disabled,
+    onChange,
+}: SwitchProps) {
+    const generatedId = React.useId();
+    const switchId = id ?? generatedId;
 
     return (
         <div
-            className={classNames('ui-switch', {
-                [`ui-switch-size--${size}`]: size,
-                [className]: className,
-            })}
-            style={{ display: 'flex', alignItems: 'center' }}>
+            className={classNames('ui-switch', `ui-switch-size--${size}`, className, {
+                'ui-switch-disabled': disabled,
+            })}>
             <RadixSwitch.Root
+                id={switchId}
                 className="ui-switch-root"
-                id="ui-switch-html"
-                checked={internalValue}
-                onCheckedChange={handleChange}>
+                name={name}
+                aria-label={ariaLabel}
+                checked={value}
+                defaultChecked={defaultValue}
+                disabled={disabled}
+                onCheckedChange={onChange}>
                 <RadixSwitch.Thumb className="ui-switch-thumb" />
             </RadixSwitch.Root>
-            <label className="ui-switch-label" htmlFor="ui-switch-html">
-                {label}
-            </label>
+            {label ? (
+                <label className="ui-switch-label" htmlFor={switchId}>
+                    {label}
+                </label>
+            ) : null}
         </div>
     );
 }

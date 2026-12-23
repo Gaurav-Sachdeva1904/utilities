@@ -1,0 +1,15 @@
+@use '../../styles/size/typography.scss';
+@use '../../styles/mixins.scss';
+
+.ui-tooltip {
+    max-width: 280px;
+    padding: 6px 10px;
+    border-radius: var(--radius-S);
+    background-color: var(--gray-900);
+    color: var(--gray-0);
+    @include typography.text(XS);
+
+    &-arrow {
+        fill: var(--gray-900);
+    }
+}

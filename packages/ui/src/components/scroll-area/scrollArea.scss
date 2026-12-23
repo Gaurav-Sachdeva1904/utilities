@@ -1,0 +1,40 @@
+@use '../../styles/size/typography.scss';
+@use '../../styles/mixins.scss';
+
+.ui-scroll-area {
+    position: relative;
+    overflow: hidden;
+    color: var(--text-primary);
+
+    &-viewport {
+        width: 100%;
+        border-radius: inherit;
+
+        &:focus-visible {
+            @include mixins.focus-ring(-2px);
+        }
+    }
+
+    &-bar {
+        display: flex;
+        padding: 2px;
+        touch-action: none;
+        user-select: none;
+
+        &[data-orientation='vertical'] {
+            width: 10px;
+        }
+
+        &[data-orientation='horizontal'] {
+            flex-direction: column;
+            height: 10px;
+        }
+    }
+
+    &-thumb {
+        position: relative;
+        flex: 1;
+        border-radius: var(--radius-FULL);
+        background-color: var(--gray-400);
+    }
+}

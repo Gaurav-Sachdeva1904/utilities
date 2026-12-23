@@ -1,6 +1,19 @@
 @use '../../styles/size/typography.scss';
+@use '../../styles/mixins.scss';
 
 .ui-switch {
+    display: flex;
+    align-items: center;
+
+    &-disabled {
+        opacity: 0.5;
+
+        .ui-switch-root,
+        .ui-switch-label {
+            cursor: not-allowed;
+        }
+    }
+
     &-root {
         all: unset;
         background-color: var(--gray-500);
@@ -12,6 +25,12 @@
         box-shadow: var(--shadow-S);
         -webkit-tap-highlight-color: none;
         outline: 0;
+        flex-shrink: 0;
+        cursor: pointer;
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
 
         &:hover {
             background-color: var(--gray-600);

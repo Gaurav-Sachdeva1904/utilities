@@ -1,17 +1,11 @@
 import React from 'react';
-import { Separator as RadixSeparator } from '@radix-ui/react-dropdown-menu';
+import classNames from 'classnames';
+import { DropdownMenu as RadixDropdown } from 'radix-ui';
 
-export const DropdownSeparator = React.forwardRef<
-    HTMLDivElement,
-    React.ComponentPropsWithoutRef<typeof RadixSeparator>
->((props, ref) => {
-    return (
-        <RadixSeparator
-            ref={ref}
-            className={['dropdown-separator', props.className].filter(Boolean).join(' ')}
-            {...props}
-        />
-    );
-});
+export type DropdownSeparatorProps = {
+    className?: string;
+};
 
-DropdownSeparator.displayName = 'DropdownSeparator';
+export function DropdownSeparator({ className }: DropdownSeparatorProps) {
+    return <RadixDropdown.Separator className={classNames('dropdown-separator', className)} />;
+}

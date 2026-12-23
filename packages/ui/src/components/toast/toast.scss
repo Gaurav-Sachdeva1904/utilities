@@ -1,0 +1,88 @@
+@use '../../styles/size/typography.scss';
+@use '../../styles/mixins.scss';
+
+.ui-toast-viewport {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    z-index: 1100;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-S);
+    width: min(380px, 100vw);
+    margin: 0;
+    padding: var(--space-L);
+    list-style: none;
+    outline: none;
+    pointer-events: none;
+}
+
+.ui-toast {
+    --ui-toast-color: var(--accent-primary);
+
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-M);
+    padding: var(--space-M);
+    border: var(--border-S) solid var(--gray-300);
+    border-left: var(--border-L) solid var(--ui-toast-color);
+    border-radius: var(--radius-M);
+    background-color: var(--bg-elevated);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-L);
+    pointer-events: auto;
+
+    &[data-state='open'] {
+        animation: ui-toast-in 180ms ease;
+    }
+
+    &[data-swipe='move'] {
+        transform: translateX(var(--radix-toast-swipe-move-x));
+    }
+
+    &:focus-visible {
+        @include mixins.focus-ring;
+    }
+
+    &-icon {
+        flex-shrink: 0;
+        color: var(--ui-toast-color);
+    }
+
+    &-body {
+        flex: 1;
+        min-width: 0;
+    }
+
+    &-title {
+        @include typography.text(S);
+        font-weight: var(--weight-semibold);
+    }
+
+    &-description {
+        color: var(--text-secondary);
+        @include typography.text(XS);
+    }
+
+    &--success {
+        --ui-toast-color: var(--accent-success);
+    }
+
+    &--warning {
+        --ui-toast-color: var(--accent-warning);
+    }
+
+    &--error {
+        --ui-toast-color: var(--accent-danger);
+    }
+}
+
+@keyframes ui-toast-in {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}

@@ -16,3 +16,6 @@ export {
 
 export type { DropdownProps } from '@components/dropdown/dropdown';
 export type { DropdownItemProps } from '@components/dropdown/dropdownItem';
+export type { DropdownContentProps } from '@components/dropdown/dropdownContent';
+export type { DropdownTriggerProps } from '@components/dropdown/dropdownTrigger';
+export type { DropdownSeparatorProps } from '@components/dropdown/dropdownSeparator';

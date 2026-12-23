@@ -1,7 +1,10 @@
-import * as React from 'react';
-type DropdownContentProps = {
-    onSelect?: (value: string) => void;
-    children: React.ReactNode | React.ReactElement[];
+import { default as React } from 'react';
+import { Align, Side } from '../../interface/index';
+export type DropdownContentProps = {
+    children: React.ReactNode;
+    className?: string;
+    side?: Side;
+    align?: Align;
+    sideOffset?: number;
 };
-export declare function DropdownContent({ onSelect, children }: DropdownContentProps): null;
-export {};
+export declare function DropdownContent({ children, className, side, align, sideOffset, }: DropdownContentProps): React.JSX.Element;

@@ -26,4 +26,9 @@ body {
         z-index: 9999 !important;
         box-shadow: var(--shadow-M);
     }
+
+    div[data-radix-popper-content-wrapper]:has(> .ui-floating) {
+        border: 0;
+        box-shadow: none;
+    }
 }

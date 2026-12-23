@@ -1,0 +1,51 @@
+@use '../../styles/size/typography.scss';
+@use '../../styles/mixins.scss';
+
+.ui-context-menu {
+    min-width: 180px;
+    padding: 6px;
+    border: var(--border-S) solid var(--gray-300);
+    border-radius: var(--radius-M);
+    background-color: var(--bg-elevated);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-M);
+
+    &-item,
+    &-label {
+        display: flex;
+        align-items: center;
+        gap: var(--space-S);
+        padding: 6px 10px;
+        border-radius: var(--radius-S);
+        @include typography.text(S);
+    }
+
+    &-label {
+        color: var(--text-muted);
+        @include typography.text(XS);
+    }
+
+    &-item {
+        cursor: pointer;
+        user-select: none;
+
+        &[data-highlighted] {
+            background-color: var(--gray-200);
+        }
+
+        &[data-disabled] {
+            opacity: 0.5;
+            cursor: default;
+        }
+
+        &--destructive {
+            color: var(--accent-danger);
+        }
+    }
+
+    &-separator {
+        height: 1px;
+        margin: 6px 0;
+        background-color: var(--gray-300);
+    }
+}

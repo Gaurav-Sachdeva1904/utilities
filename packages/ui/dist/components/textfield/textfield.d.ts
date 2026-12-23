@@ -1,15 +1,22 @@
 import { default as React } from 'react';
 type TextFieldType = 'text' | 'email' | 'password' | 'number';
 export type TextFieldProps = {
-    label?: string;
+    id?: string;
+    name?: string;
+    label?: React.ReactNode;
+    ariaLabel?: string;
+    placeholder?: string;
+    autoComplete?: string;
     type?: TextFieldType;
     defaultValue?: string;
     value?: string;
     isRequired?: boolean;
+    errorMessage?: string;
     className?: string;
     disabled?: boolean;
+    ref?: React.Ref<HTMLInputElement>;
     onChange?: (value: string) => void;
     onBlur?: (value: string) => void;
 };
-declare function TextField({ label, type, className, value, defaultValue, isRequired, disabled, onChange, onBlur, }: TextFieldProps): React.JSX.Element;
+declare function TextField({ id, name, label, ariaLabel, placeholder, autoComplete, type, className, value, defaultValue, isRequired, errorMessage, disabled, ref, onChange, onBlur, }: TextFieldProps): React.JSX.Element;
 export default TextField;

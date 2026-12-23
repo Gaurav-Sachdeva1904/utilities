@@ -24,9 +24,11 @@ export type RadioGroupProps = {
     value?: string;
     defaultValue?: string;
     items: RadioOption[];
+    ariaLabel?: string;
+    disabled?: boolean;
     onChange?: (value: string) => void;
 };
 declare function Radio({ className, label, size, value, checked, disabled, name, accentColor, onChange, }: RadioProps): React.JSX.Element;
-declare function RadioGroup(props: RadioGroupProps): React.JSX.Element;
+declare function RadioGroup({ className, name, size, value, defaultValue, items, ariaLabel, disabled, onChange, }: RadioGroupProps): React.JSX.Element;
 export { RadioGroup };
 export default Radio;

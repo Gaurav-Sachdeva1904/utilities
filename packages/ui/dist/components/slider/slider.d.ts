@@ -1,0 +1,22 @@
+import { default as React } from 'react';
+import { Orientation, Size } from '../../interface/index';
+export type SliderProps = {
+    value?: number[];
+    defaultValue?: number[];
+    min?: number;
+    max?: number;
+    step?: number;
+    label?: string;
+    thumbLabels?: string[];
+    showValue?: boolean;
+    formatValue?: (value: number) => string;
+    size?: Size;
+    orientation?: Orientation;
+    disabled?: boolean;
+    name?: string;
+    className?: string;
+    onChange?: (value: number[]) => void;
+    onChangeEnd?: (value: number[]) => void;
+};
+declare function Slider({ value, defaultValue, min, max, step, label, thumbLabels, showValue, formatValue, size, orientation, disabled, name, className, onChange, onChangeEnd, }: SliderProps): React.JSX.Element;
+export default Slider;

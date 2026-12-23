@@ -1,37 +1,65 @@
 @use '../../styles/size/typography.scss';
 @use '../../styles/theme/colors.scss';
 @use '../../styles/size/layout.scss';
+@use '../../styles/mixins.scss';
 
 .ui-checkbox {
+    display: flex;
+    align-items: center;
+
     &-root {
         all: unset;
+        box-sizing: border-box;
+        flex-shrink: 0;
         background-color: var(--gray-0);
         border: var(--border-M) solid var(--gray-700);
-        border-radius: 4px;
+        border-radius: var(--radius-S);
         display: flex;
         align-items: center;
         justify-content: center;
         box-shadow: var(--shadow-S);
+        cursor: pointer;
 
         &:hover {
             background-color: var(--gray-300);
         }
-    }
-    &-indicator {
-        width: 100%;
-        background-color: var(--gray-700);
-        height: 100%;
 
-        svg {
-            vertical-align: top;
+        &[data-state='checked'],
+        &[data-state='indeterminate'] {
+            background-color: var(--accent-primary);
+            border-color: var(--accent-primary);
+        }
+
+        &:focus-visible {
+            @include mixins.focus-ring;
+        }
+    }
+
+    &-indicator {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &[data-state='checked'] .ui-checkbox-icon--indeterminate,
+        &[data-state='indeterminate'] .ui-checkbox-icon--checked {
+            display: none;
+        }
+    }
+
+    &-disabled {
+        opacity: 0.5;
+
+        .ui-checkbox-root,
+        .ui-checkbox-label {
+            cursor: not-allowed;
         }
     }
 
     &-label {
         color: var(--text-primary);
-        padding-left: 15px;
+        padding-left: 10px;
         font-size: 15px;
-        line-height: 1;
+        user-select: none;
     }
 
     &-size--XS {

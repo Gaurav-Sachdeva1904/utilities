@@ -1,33 +1,42 @@
-import * as React from 'react';
-import { Content as RadixContent } from '@radix-ui/react-dropdown-menu';
-import { useDropdownContext } from '@components/dropdown/dropdownContext';
+import React from 'react';
 import classNames from 'classnames';
+import { DropdownMenu as RadixDropdown } from 'radix-ui';
+import { useDropdownContext } from '@components/dropdown/dropdownContext';
+import { useThemedPortal } from '@hooks/container';
+import { Align, Side } from '@interface/index';
 
-type DropdownContentProps = {
-    onSelect?: (value: string) => void;
-    children: React.ReactNode | React.ReactElement[];
+export type DropdownContentProps = {
+    children: React.ReactNode;
+    className?: string;
+    side?: Side;
+    align?: Align;
+    sideOffset?: number;
 };
 
-export function DropdownContent({ onSelect, children }: DropdownContentProps) {
-    const { registerContent, suppressInitialHighlight, releaseInitialHighlight } =
-        useDropdownContext();
+export function DropdownContent({
+    children,
+    className,
+    side = 'bottom',
+    align,
+    sideOffset = 4,
+}: DropdownContentProps) {
+    const container = useThemedPortal();
+    const { suppressInitialHighlight, releaseInitialHighlight } = useDropdownContext();
 
-    React.useEffect(() => {
-        registerContent(
-            <RadixContent
-                className={classNames('dropdown-content', {
+    return (
+        <RadixDropdown.Portal container={container}>
+            <RadixDropdown.Content
+                className={classNames('dropdown-content', className, {
                     'suppress-initial-highlight': suppressInitialHighlight,
                 })}
-                sideOffset={4}
-                side="bottom"
-                alignOffset={32}
-                collisionPadding={{ top: 12, bottom: 12, left: 12, right: 12 }}
+                side={side}
+                align={align}
+                sideOffset={sideOffset}
+                collisionPadding={12}
                 onPointerMove={releaseInitialHighlight}
                 onKeyDown={releaseInitialHighlight}>
                 {children}
-            </RadixContent>,
-        );
-    }, [children, registerContent, releaseInitialHighlight, suppressInitialHighlight]);
-
-    return null;
+            </RadixDropdown.Content>
+        </RadixDropdown.Portal>
+    );
 }
