@@ -24,6 +24,8 @@ export { default as ContextMenu } from '@components/context-menu';
 export { default as HoverCard } from '@components/hover-card';
 export { default as Progress } from '@components/progress';
 export { default as ScrollArea } from '@components/scroll-area';
+export { Skeleton, SkeletonGroup } from '@components/skeleton';
+export { default as ErrorState } from '@components/error-state';
 export { default as Slider } from '@components/slider';
 export { default as Toggle } from '@components/toggle';
 export { default as ToggleGroup } from '@components/toggle-group';
@@ -99,6 +101,8 @@ export type {
 export type { HoverCardProps } from '@components/hover-card';
 export type { ProgressProps } from '@components/progress';
 export type { ScrollAreaProps } from '@components/scroll-area';
+export type { SkeletonProps, SkeletonGroupProps } from '@components/skeleton';
+export type { ErrorStateProps } from '@components/error-state';
 export type { SliderProps } from '@components/slider';
 export type { SwitchProps } from '@components/switch';
 export type { ToastApi, ToastOptions, ToastProviderProps } from '@components/toast';

@@ -1,0 +1,64 @@
+.ui-skeleton {
+    animation: ui-shimmer 1.4s ease-in-out infinite;
+    background: linear-gradient(
+        90deg,
+        var(--gray-200) 25%,
+        var(--gray-100) 37%,
+        var(--gray-200) 63%
+    );
+    background-size: 400% 100%;
+    border-radius: 4px;
+    display: block;
+    height: 14px;
+    width: 100%;
+}
+
+.ui-skeleton-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.ui-skeleton-group--rows > .ui-skeleton {
+    height: 36px;
+}
+
+.ui-skeleton-group--block {
+    flex: 1;
+
+    > .ui-skeleton {
+        flex: 1;
+        min-height: 160px;
+    }
+}
+
+.ui-skeleton-group--cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.ui-skeleton-card {
+    border: 1px solid var(--gray-300);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+}
+
+@keyframes ui-shimmer {
+    from {
+        background-position: 100% 50%;
+    }
+
+    to {
+        background-position: 0 50%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ui-skeleton {
+        animation: none;
+    }
+}
