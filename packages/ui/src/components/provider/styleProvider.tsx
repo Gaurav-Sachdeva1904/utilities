@@ -3,16 +3,19 @@ import { createPortal } from 'react-dom';
 import classNames from 'classnames';
 import '@styles/boilerplate.scss';
 import '@components/provider/provider.scss';
+import '@styles/theme/accent.scss';
+import type { Accent } from '@interface/index';
 
 type Props = {
     theme: 'light' | 'dark';
+    accent?: Accent;
     classname?: string;
     children: ReactNode;
     root?: boolean;
 };
 
 const StyleProvider = forwardRef<HTMLDivElement, Props>(
-    ({ theme = 'light', classname = '', children, root = false }, ref) => {
+    ({ theme = 'light', accent, classname = '', children, root = false }, ref) => {
         const content = (
             <div
                 ref={ref}
@@ -22,6 +25,7 @@ const StyleProvider = forwardRef<HTMLDivElement, Props>(
                         'ui-light': theme === 'light',
                         'ui-dark': theme === 'dark',
                     },
+                    accent && `ui-accented ui-accent-${accent}`,
                     classname,
                 )}>
                 {children}

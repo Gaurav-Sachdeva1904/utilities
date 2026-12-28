@@ -1,0 +1,145 @@
+/*
+ * The accented theme, opted into with <UIProvider accent="…">. It lives outside light.scss and
+ * dark.scss so these values do not become swatches in the color picker.
+ */
+
+.ui-provider.ui-accented.ui-light {
+    --surface: #fff;
+    --surface-border: #e9eaf4;
+    --surface-shadow: 0 8px 24px rgb(30 27 75 / 8%);
+    --surface-muted: #6b7280;
+}
+
+.ui-provider.ui-accented.ui-dark {
+    --surface: #171d2b;
+    --surface-border: #2a3245;
+    --surface-shadow: 0 8px 24px rgb(0 0 0 / 35%);
+    --surface-muted: #94a3b8;
+    --bg-primary: var(--surface);
+}
+
+// The two brand colors need no provider, so a page outside one can read them from the class.
+.ui-accent-indigo {
+    --accent: #4f46e5;
+    --accent-2: #7c3aed;
+}
+
+.ui-provider.ui-accent-indigo.ui-light {
+    --accent-soft: #eef2ff;
+    --accent-text: #4338ca;
+    --surface-page: #f4f4fd;
+}
+
+.ui-provider.ui-accent-indigo.ui-dark {
+    --accent-soft: #262a52;
+    --accent-text: #c7d2fe;
+    --surface-page: #0f1120;
+}
+
+.ui-accent-teal {
+    --accent: #0f766e;
+    --accent-2: #0e7490;
+}
+
+.ui-provider.ui-accent-teal.ui-light {
+    --accent-soft: #e6f7f5;
+    --accent-text: #0f766e;
+    --surface-page: #f1f8f8;
+}
+
+.ui-provider.ui-accent-teal.ui-dark {
+    --accent-soft: #143b3d;
+    --accent-text: #99f6e4;
+    --surface-page: #0d1618;
+}
+
+.ui-provider.ui-accented {
+    --accent-primary: var(--accent);
+    --accent-primary-hover: var(--accent-2);
+    --on-accent-primary: #fff;
+    --bg-elevated: var(--surface);
+    --bg-secondary: var(--surface-page);
+    --tone-success: linear-gradient(135deg, #047857, #10b981);
+    --tone-danger: linear-gradient(135deg, #be123c, #fb7185);
+    --tone-info: linear-gradient(135deg, #0369a1, #38bdf8);
+    --tone-highlight: linear-gradient(135deg, #6d28d9, #a78bfa);
+
+    .ui-checkbox-root[data-state='checked'] svg,
+    .ui-checkbox-root[data-state='indeterminate'] svg {
+        stroke: #fff;
+    }
+
+    .ui-container,
+    .ui-card {
+        border-color: var(--surface-border);
+        border-radius: 16px;
+        box-shadow: var(--surface-shadow);
+    }
+
+    .btn-container.primary:not(.quite, .outline, :disabled),
+    .btn-container.accent:not(.quite, .outline, :disabled) {
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        border-color: transparent;
+        border-radius: 10px;
+        color: #fff;
+
+        svg {
+            stroke: #fff;
+        }
+
+        &:hover {
+            filter: brightness(1.08);
+        }
+    }
+
+    .btn-container.primary.outline:not(:disabled) {
+        border-color: var(--accent);
+        border-radius: 10px;
+        color: var(--accent-text);
+
+        svg {
+            stroke: var(--accent-text) !important;
+        }
+
+        &:hover {
+            background-color: var(--accent-soft);
+            color: var(--accent-text);
+        }
+    }
+
+    .select-trigger {
+        background-color: var(--accent-soft);
+        border-radius: 10px;
+        color: var(--accent-text);
+    }
+
+    .ui-table th {
+        background-color: var(--accent-soft);
+        color: var(--accent-text);
+    }
+
+    // The table fills rows with gray; keep them on the surface color.
+    .ui-table tbody tr:not(.disabled, .selected) {
+        background-color: var(--surface);
+
+        &:hover {
+            background-color: var(--accent-soft);
+        }
+    }
+
+    .ui-table tbody tr.selected {
+        background-color: var(--accent-soft);
+    }
+
+    .ui-table tbody tr + tr td {
+        border-top-color: var(--surface-border);
+    }
+
+    .ui-tabs-trigger[data-state='active'] {
+        color: var(--accent-text);
+
+        &::after {
+            background-color: var(--accent-text);
+        }
+    }
+}

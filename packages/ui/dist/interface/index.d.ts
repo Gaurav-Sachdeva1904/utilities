@@ -1,4 +1,5 @@
 export type Theme = 'light' | 'dark';
+export type Accent = 'indigo' | 'teal';
 export type Size = 'XS' | 'S' | 'M' | 'L' | 'XL';
 export type Side = 'top' | 'right' | 'bottom' | 'left';
 export type Align = 'start' | 'center' | 'end';

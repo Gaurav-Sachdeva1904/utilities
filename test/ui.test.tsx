@@ -4,6 +4,10 @@ import { describe, it } from 'node:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import Button from '../packages/ui/src/components/button/button';
+import IconBadge from '../packages/ui/src/components/icon-badge/iconBadge';
+import { RowList, RowListItem } from '../packages/ui/src/components/row-list/rowList';
+import SideNav from '../packages/ui/src/components/side-nav/sideNav';
+import StatCard from '../packages/ui/src/components/stat-card/statCard';
 import Pagination from '../packages/ui/src/components/pagination/pagination';
 import Progress from '../packages/ui/src/components/progress/progress';
 import Table from '../packages/ui/src/components/table/table';
@@ -134,5 +138,49 @@ describe('Table', () => {
 
     it('renders headers with no rows', () => {
         assert.match(html(<Table data={[]} columns={columns} />), /Name.*<tbody><\/tbody>/);
+    });
+});
+
+describe('SideNav', () => {
+    const markup = html(
+        <SideNav
+            title="Menu"
+            activeKey="b"
+            items={[
+                { key: 'a', label: 'First', icon: 'home', href: '#/a' },
+                { key: 'b', label: 'Second', icon: 'tag' },
+            ]}
+        />,
+    );
+
+    it('links items that have an address and makes buttons of the rest', () => {
+        assert.match(markup, /<a href="#\/a"/);
+        assert.match(markup, /<button type="button"/);
+    });
+
+    it('marks only the current page', () => {
+        assert.equal(markup.match(/aria-current="page"/g)?.length, 1);
+        assert.match(markup, /aria-current="page" aria-label="Second"/);
+    });
+});
+
+describe('RowList', () => {
+    it('shows a description only when given and marks a struck row', () => {
+        const markup = html(
+            <RowList>
+                <RowListItem title="Kept" description="Today" />
+                <RowListItem title="Voided" struck />
+            </RowList>,
+        );
+        assert.equal(markup.match(/<li/g)?.length, 2);
+        assert.equal(markup.match(/<span>/g)?.length, 1);
+        assert.equal(markup.match(/ui-row-struck/g)?.length, 1);
+    });
+});
+
+describe('StatCard and IconBadge', () => {
+    it('carries the tone as a class', () => {
+        assert.match(html(<StatCard label="In" value="1" tone="success" />), /--success/);
+        assert.match(html(<IconBadge icon="plus" tone="danger" />), /ui-icon-badge--danger/);
     });
 });

@@ -1,0 +1,32 @@
+.ui-icon-badge {
+    border-radius: 10px;
+    display: grid;
+    flex: none;
+    height: 34px;
+    place-items: center;
+    width: 34px;
+
+    &--accent {
+        background: var(--accent-soft, var(--gray-100));
+
+        svg {
+            stroke: var(--accent-text, var(--text-primary));
+        }
+    }
+
+    &--success {
+        background: color-mix(in srgb, var(--accent-success) 18%, transparent);
+
+        svg {
+            stroke: var(--accent-success);
+        }
+    }
+
+    &--danger {
+        background: color-mix(in srgb, var(--accent-danger) 18%, transparent);
+
+        svg {
+            stroke: var(--accent-danger);
+        }
+    }
+}

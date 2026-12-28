@@ -6,6 +6,10 @@ export { default as ColorPicker } from '@components/color-picker';
 export { default as Container } from '@components/container';
 export { default as DatePicker } from '@components/date-picker';
 export { default as Icon } from '@components/icon';
+export { default as IconBadge } from '@components/icon-badge';
+export { RowList, RowListItem } from '@components/row-list';
+export { default as SideNav } from '@components/side-nav';
+export { default as StatCard } from '@components/stat-card';
 export { default as Loader } from '@components/loader';
 export { default as Pagination } from '@components/pagination';
 export { default as Radio, RadioGroup } from '@components/radio';
@@ -74,6 +78,10 @@ export type { DropdownItemProps, DropdownProps } from '@components/dropdown';
 export type { GridItemProps, GridProps } from '@components/grid/grid';
 export type { IconName } from '@components/icon';
 export type { IconProps } from '@components/icon/icon';
+export type { IconBadgeProps } from '@components/icon-badge';
+export type { RowListItemProps, RowListProps } from '@components/row-list';
+export type { SideNavItem, SideNavProps } from '@components/side-nav';
+export type { StatCardProps, StatTone } from '@components/stat-card';
 export type { LoadingSpinnerProps } from '@components/loader/loader';
 export type { PaginationProps } from '@components/pagination/pagination';
 export type { RadioGroupProps, RadioOption, RadioProps } from '@components/radio';
@@ -116,6 +124,7 @@ export type {
 export type { TooltipProps } from '@components/tooltip';
 export type { ButtonVariant } from '@interface/button';
 export type {
+    Accent,
     Align,
     Orientation,
     Side,

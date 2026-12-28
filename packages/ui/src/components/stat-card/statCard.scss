@@ -1,0 +1,55 @@
+.ui-stat-card {
+    border-radius: 14px;
+    color: #fff;
+    display: flex;
+    flex: 1 1 180px;
+    flex-direction: column;
+    gap: 8px;
+    overflow: hidden;
+    padding: 20px;
+    position: relative;
+    text-align: left;
+
+    &::after {
+        background: rgb(255 255 255 / 15%);
+        border-radius: 50%;
+        content: '';
+        height: 130px;
+        position: absolute;
+        right: -30px;
+        top: -40px;
+        width: 130px;
+    }
+
+    &-label {
+        font-size: 13px;
+        font-weight: 600;
+        opacity: 0.9;
+    }
+
+    &-value {
+        font-size: 24px;
+    }
+
+    // Outside the accented theme the gradients are absent and the solid color shows.
+    &--accent {
+        background: var(--blue-700);
+        background: linear-gradient(135deg, var(--accent, #1e40af), var(--accent-2, #2563eb));
+    }
+
+    &--success {
+        background: var(--tone-success, #047857);
+    }
+
+    &--danger {
+        background: var(--tone-danger, #be123c);
+    }
+
+    &--info {
+        background: var(--tone-info, #0369a1);
+    }
+
+    &--highlight {
+        background: var(--tone-highlight, #6d28d9);
+    }
+}
