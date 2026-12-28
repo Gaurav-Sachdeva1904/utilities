@@ -16,6 +16,7 @@ import {
 
 import 'react-day-picker/dist/style.css';
 import '@components/date-picker/datePicker.scss';
+import '@components/date-picker/datePickerAccent.scss';
 
 type OnSelect<T> = {
     value: T;

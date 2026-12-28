@@ -1,0 +1,92 @@
+/* stylelint-disable selector-class-pattern, custom-property-pattern -- react-day-picker's names */
+
+// The date picker: a trigger to match the selects, and a calendar in the accent.
+.ui-provider.ui-accented {
+    .ui-date-trigger {
+        background-color: var(--accent-soft);
+        border-radius: 10px;
+        height: 32px;
+        padding-inline: 12px;
+
+        .ui-date-input {
+            color: var(--accent-text);
+            cursor: pointer;
+        }
+
+        .icon svg {
+            stroke: var(--accent-text);
+        }
+    }
+
+    div[data-radix-popper-content-wrapper]:has(> .ui-date-popover) {
+        border: 0;
+        box-shadow: none;
+    }
+
+    .ui-date-popover {
+        background-color: var(--surface);
+        border: 1px solid var(--surface-border);
+        border-radius: 16px;
+        box-shadow: var(--surface-shadow);
+        padding: 14px;
+
+        .rdp {
+            --rdp-accent-color: var(--accent);
+            --rdp-accent-background-color: var(--accent-soft);
+            --rdp-day-height: 36px;
+            --rdp-day-width: 36px;
+            --rdp-day_button-height: 34px;
+            --rdp-day_button-width: 34px;
+        }
+
+        .rdp-caption_label {
+            font-size: 15px;
+        }
+
+        .rdp-chevron {
+            fill: var(--accent-text) !important;
+        }
+
+        .rdp-button_previous,
+        .rdp-button_next {
+            border-radius: 10px;
+
+            &:hover {
+                background-color: var(--accent-soft);
+            }
+        }
+
+        .rdp-weekday {
+            color: var(--surface-muted);
+            font-size: 12px;
+        }
+
+        .rdp-day {
+            font-size: 14px;
+        }
+
+        .rdp-day_button {
+            border-radius: 10px;
+
+            &:hover:not(:disabled) {
+                background-color: var(--accent-soft);
+            }
+        }
+
+        .rdp-range_middle {
+            color: var(--accent-text);
+        }
+
+        .rdp-today:not(.rdp-selected) .rdp-day_button {
+            border: 1px solid var(--accent);
+            color: var(--accent-text);
+            font-weight: 700;
+        }
+
+        .rdp-selected:not(.rdp-range_middle) .rdp-day_button {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            border: 0;
+            color: #fff;
+        }
+    }
+}
