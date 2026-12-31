@@ -21,6 +21,7 @@ export { default as Tabs } from '@components/tabs';
 export { default as Tag } from '@components/tag';
 export { default as Text } from '@components/text';
 export { default as TextField } from '@components/textfield';
+export { default as TextArea } from '@components/textarea';
 export { default as Accordion } from '@components/accordion';
 export { default as AlertDialog } from '@components/alert-dialog';
 export { default as Collapsible } from '@components/collapsible';
@@ -91,6 +92,7 @@ export type { TabItem, TabsProps } from '@components/tabs/tabs';
 export type { TableColumn, TableProps } from '@components/table';
 export type { TagProps } from '@components/tag/tag';
 export type { TextFieldProps } from '@components/textfield/textfield';
+export type { TextAreaProps } from '@components/textarea/textarea';
 export type {
     AccordionItem,
     AccordionProps,

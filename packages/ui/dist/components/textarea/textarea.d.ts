@@ -1,0 +1,20 @@
+import { default as React } from 'react';
+export type TextAreaProps = {
+    id?: string;
+    name?: string;
+    label?: React.ReactNode;
+    ariaLabel?: string;
+    placeholder?: string;
+    value?: string;
+    defaultValue?: string;
+    rows?: number;
+    maxLength?: number;
+    errorMessage?: string;
+    className?: string;
+    disabled?: boolean;
+    ref?: React.Ref<HTMLTextAreaElement>;
+    onChange?: (value: string) => void;
+    onBlur?: (value: string) => void;
+};
+declare function TextArea({ id, name, label, ariaLabel, placeholder, value, defaultValue, rows, maxLength, errorMessage, className, disabled, ref, onChange, onBlur, }: TextAreaProps): React.JSX.Element;
+export default TextArea;

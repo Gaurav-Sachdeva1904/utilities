@@ -14243,7 +14243,50 @@ function vk({ text: e, size: t = "M", children: n, className: r = "" }) {
     }
   );
 }
-function gk(e) {
+function gk({
+  id: e,
+  name: t,
+  label: n,
+  ariaLabel: r,
+  placeholder: o,
+  value: a,
+  defaultValue: s,
+  rows: i = 4,
+  maxLength: c,
+  errorMessage: u,
+  className: d,
+  disabled: p,
+  ref: h,
+  onChange: m,
+  onBlur: g
+}) {
+  const v = M.useId(), y = e ?? v, w = `${y}-error`;
+  return /* @__PURE__ */ A("div", { className: Y("textarea-container", d, { disabled: p }), children: [
+    n && /* @__PURE__ */ f("label", { className: "textarea-label", htmlFor: y, children: n }),
+    /* @__PURE__ */ f(
+      "textarea",
+      {
+        ref: h,
+        id: y,
+        className: "textarea",
+        name: t,
+        rows: i,
+        maxLength: c,
+        placeholder: o,
+        disabled: p,
+        "aria-label": r,
+        "aria-invalid": u ? !0 : void 0,
+        "aria-describedby": u ? w : void 0,
+        value: a,
+        defaultValue: s,
+        onChange: (b) => m?.(b.target.value),
+        onBlur: (b) => g?.(b.target.value)
+      }
+    ),
+    u && /* @__PURE__ */ f("span", { className: "error", id: w, role: "alert", children: u })
+  ] });
+}
+function yk(e) {
   const { items: t, size: n = "M", disabled: r, className: o } = e, a = Y("ui-accordion", `ui-accordion-size--${n}`, o), s = t.map((i) => /* @__PURE__ */ A(
     lm,
     {
@@ -14292,7 +14335,7 @@ function gk(e) {
     }
   );
 }
-function yk({
+function bk({
   title: e,
   description: t,
   trigger: n,
@@ -14329,7 +14372,7 @@ function yk({
     ] })
   ] });
 }
-function bk({
+function wk({
   title: e,
   children: t,
   open: n,
@@ -14356,7 +14399,7 @@ function bk({
     }
   );
 }
-function wk({ items: e, children: t, className: n, onSelect: r, onOpenChange: o }) {
+function Ck({ items: e, children: t, className: n, onSelect: r, onOpenChange: o }) {
   const a = Pt();
   return /* @__PURE__ */ A(pb, { onOpenChange: o, children: [
     /* @__PURE__ */ f(hb, { asChild: !0, children: t }),
@@ -14397,7 +14440,7 @@ function wk({ items: e, children: t, className: n, onSelect: r, onOpenChange: o 
     ) })
   ] });
 }
-function Ck({
+function Sk({
   content: e,
   children: t,
   side: n = "bottom",
@@ -14433,7 +14476,7 @@ function Ck({
     }
   );
 }
-function Sk({
+function xk({
   value: e,
   max: t = 100,
   label: n,
@@ -14481,7 +14524,7 @@ function Sk({
     }
   );
 }
-function xk({
+function Ek({
   children: e,
   height: t,
   maxHeight: n,
@@ -14517,7 +14560,7 @@ function Yo({ width: e, height: t, className: n }) {
   );
 }
 const LM = { cards: 3, rows: 5, block: 1 };
-function Ek({
+function Pk({
   variant: e = "rows",
   count: t = LM[e],
   label: n = "Loading",
@@ -14539,13 +14582,13 @@ function Ek({
     }
   );
 }
-function Pk({ message: e, onRetry: t, retryLabel: n = "Try again", className: r }) {
+function Mk({ message: e, onRetry: t, retryLabel: n = "Try again", className: r }) {
   return /* @__PURE__ */ A("div", { role: "alert", className: Y("ui-error-state", r), children: [
     /* @__PURE__ */ f("span", { children: e }),
     t && /* @__PURE__ */ f(Le, { outline: !0, size: "S", onClick: t, children: n })
   ] });
 }
-function Mk({
+function kk({
   value: e,
   defaultValue: t,
   min: n = 0,
@@ -14608,7 +14651,7 @@ function Mk({
     }
   );
 }
-function kk({
+function Rk({
   pressed: e,
   defaultPressed: t,
   label: n,
@@ -14635,7 +14678,7 @@ function kk({
     }
   );
 }
-function Rk(e) {
+function _k(e) {
   const { items: t, size: n = "M", orientation: r = "horizontal", ariaLabel: o, disabled: a, className: s } = e, i = {
     className: Y("ui-toggle-group", s),
     orientation: r,
@@ -14677,7 +14720,7 @@ function Rk(e) {
     }
   );
 }
-function _k({
+function Tk({
   content: e,
   children: t,
   side: n = "top",
@@ -14742,7 +14785,7 @@ function Zp({ children: e }) {
   return /* @__PURE__ */ f("div", { className: "ui-card-content", children: e });
 }
 Zp.displayName = "CardContent";
-const Tk = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Nk = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   Card: $M,
   Content: Zp,
@@ -14813,14 +14856,14 @@ function HM({ value: e, className: t, onSelect: n, ...r }) {
 function YM({ className: e }) {
   return /* @__PURE__ */ f(jb, { className: Y("dropdown-separator", e) });
 }
-const Nk = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Dk = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   Content: BM,
   Dropdown: WM,
   Item: HM,
   Separator: YM,
   Trigger: VM
-}, Symbol.toStringTag, { value: "Module" })), Dk = M.forwardRef(
+}, Symbol.toStringTag, { value: "Module" })), Ok = M.forwardRef(
   ({ children: e, className: t, rowSpan: n, colSpan: r, style: o }, a) => /* @__PURE__ */ f(
     "div",
     {
@@ -14834,7 +14877,7 @@ const Nk = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
       children: e
     }
   )
-), Ok = ({
+), Ak = ({
   children: e,
   className: t = "",
   type: n = "default",
@@ -14851,39 +14894,39 @@ const Nk = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
 function GM(e, t) {
   return gp[e]?.value?.[t] || e;
 }
-const Ak = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Ik = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   getColorFromUITheme: GM
 }, Symbol.toStringTag, { value: "Module" }));
 export {
-  gk as Accordion,
-  yk as AlertDialog,
+  yk as Accordion,
+  bk as AlertDialog,
   QM as Avatar,
   Le as Button,
-  Tk as Card,
+  Nk as Card,
   Zp as CardContent,
   Xp as CardHeader,
   $M as CardRoot,
   JM as Checkbox,
-  bk as Collapsible,
+  wk as Collapsible,
   nk as ColorPicker,
-  Ak as ColorUtils,
+  Ik as ColorUtils,
   rk as Container,
-  wk as ContextMenu,
+  Ck as ContextMenu,
   ok as DatePicker,
   XM as Dialog,
   fp as DialogContainer,
   rx as DialogRoot,
-  Nk as Dropdown,
+  Dk as Dropdown,
   BM as DropdownContent,
   HM as DropdownItem,
   WM as DropdownRoot,
   YM as DropdownSeparator,
   VM as DropdownTrigger,
-  Pk as ErrorState,
-  Ok as Grid,
-  Dk as GridItem,
-  Ck as HoverCard,
+  Mk as ErrorState,
+  Ak as Grid,
+  Ok as GridItem,
+  Sk as HoverCard,
   he as Icon,
   ak as IconBadge,
   QS as Loader,
@@ -14892,29 +14935,30 @@ export {
   As as PopoverContent,
   Ds as PopoverRoot,
   Os as PopoverTrigger,
-  Sk as Progress,
+  xk as Progress,
   tk as Radio,
   Sx as RadioGroup,
   sk as RowList,
   ik as RowListItem,
-  xk as ScrollArea,
+  Ek as ScrollArea,
   dk as Select,
   fk as Separator,
   ck as SideNav,
   Yo as Skeleton,
-  Ek as SkeletonGroup,
-  Mk as Slider,
+  Pk as SkeletonGroup,
+  kk as Slider,
   lk as StatCard,
   pk as Switch,
   hk as Table,
   xx as Tabs,
   mk as Tag,
   vk as Text,
+  gk as TextArea,
   Ex as TextField,
   nx as ToastProvider,
-  kk as Toggle,
-  Rk as ToggleGroup,
-  _k as Tooltip,
+  Rk as Toggle,
+  _k as ToggleGroup,
+  Tk as Tooltip,
   ZM as UIProvider,
   _s as useDialogContext,
   qM as useToast
